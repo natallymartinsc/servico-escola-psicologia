@@ -86,8 +86,8 @@ const carga=e=>e.ad+e.inf+e.fam+e.av;
 /* ============ Estado ============ */
 const S={
  role:'preceptora', view:'hoje', flow:null, step:0, logado:false, login:{user:'',erro:'',ver:false},
- lucas:'solicitada',            // etapa do laudo do Lucas
- sessoes:[{reg:true,pres:'sim'},{reg:false,pres:null},{reg:false,pres:null}],
+ lucas:'redacao',               // etapa do laudo do Lucas (começa em redação, com as 3 sessões feitas)
+ sessoes:[{reg:true,pres:'sim'},{reg:true,pres:'sim'},{reg:true,pres:'sim'}],
  sec:4, secsOk:[true,true,true,true,false,true],
  conclusao:'Os resultados indicam desempenho intelectual global na média para a idade, com desempenho abaixo do esperado em memória operacional. O quadro é compatível com as dificuldades relatadas pela escola. Recomenda-se acompanhamento psicopedagógico e reavaliação em 12 meses.',
  revisaoModo:null, slot:1, pacienteAcao:null, pacienteConfirma:false,
