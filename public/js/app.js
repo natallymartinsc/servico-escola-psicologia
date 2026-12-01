@@ -69,6 +69,9 @@ function bind(){
   on('#ir-redacao',()=>{S.lucas='redacao';irPasso('laudos',3)});
   $$('[data-sec]').forEach(b=>b.onclick=()=>{salvarTxt();S.sec=+b.dataset.sec;render()});
   $$('[data-pronta]').forEach(b=>b.onclick=()=>{salvarTxt();const i=+b.dataset.pronta; if(!$('#txt-sec').value.trim()){toast('Escreva o texto da seção antes de marcar como pronta.','agir','alerta');return} S.secsOk[i]=true;toast(`Seção “${SECOES[i][0]}” pronta.`);render()});
+  on('#abrir-dados',()=>{const d=$('#dlg-dados'); if(d) d.showModal()});
+  on('#fechar-dados',()=>$('#dlg-dados').close());
+  const dlg=$('#dlg-dados'); if(dlg){dlg.addEventListener('click',e=>{if(e.target===dlg) dlg.close()}); dlg.addEventListener('close',()=>{const b=$('#abrir-dados'); if(b) b.focus()})}
   $$('[data-desmarcar]').forEach(b=>b.onclick=()=>{S.secsOk[+b.dataset.desmarcar]=false;render()});
   on('#enviar-revisao',()=>{salvarTxt();S.lucas='revisao';toast('Laudo enviado para Dra. Helena Prates.','info','assinar');irPasso('laudos',4)});
   $$('[data-rev]').forEach(b=>b.onclick=()=>{S.revisaoModo=b.dataset.rev||null;render()});

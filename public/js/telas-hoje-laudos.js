@@ -193,14 +193,20 @@ const SECOES=[
 ];
 
 const RESP_LUCAS='Júlia Moraes';
+function podeVerDados(){return PERFIS[S.role].nome===RESP_LUCAS}
+function botaoDados(){
+  if(!podeVerDados()) return `<div class="aviso">${ic('cadeado')}<span>Testes e dados do atendimento visíveis só para ${RESP_LUCAS}, responsável pelo atendimento.</span></div>`;
+  return `<section class="card restrito"><div class="card-h"><div class="ic">${ic('cadeado')}</div><div><h2>Dados do atendimento</h2><p>Sessões e resultados dos testes. Acesso restrito.</p></div></div>
+   <button class="btn sec full" id="abrir-dados" aria-haspopup="dialog">${ic('teste')}Ver testes e dados</button></section>`;
+}
 function dadosAtendimento(){
-  if(PERFIS[S.role].nome!==RESP_LUCAS) return `<div class="aviso" style="margin-top:16px">${ic('cadeado')}<span>Testes e dados do atendimento visíveis só para ${RESP_LUCAS}, responsável pelo atendimento.</span></div>`;
+  if(!podeVerDados()) return '';
   const ses=[['07/10','Entrevista com responsável','Compareceu','Carla relata dificuldade de leitura desde o 2º ano. Gestação e desenvolvimento sem intercorrências. Bom convívio com colegas.'],
    ['09/10','WISC-IV · subtestes 1 a 8','Compareceu','Colaborativo. Cansaço após 40 min; pausa de 5 min. Hesitou em Dígitos e Sequência de Números e Letras.'],
    ['14/10','WISC-IV · subtestes 9 a 15 · Rey','Compareceu','Atento na cópia da figura. Pediu para repetir instruções em Aritmética.']];
   const wisc=[['Compreensão verbal (ICV)','102','Média',false],['Organização perceptual (IOP)','98','Média',false],['Memória operacional (IMO)','79','Limítrofe',true],['Velocidade de processamento (IVP)','94','Média',false],['QI total (QIT)','93','Média',false]];
-  return `<details class="card restrito" open>
-   <summary><div class="ic">${ic('cadeado')}</div><div><h2>Testes e dados do atendimento</h2><p>Só ${RESP_LUCAS}, que atende Lucas, vê este painel. Não vai para o laudo nem para a escola.</p></div><span class="pill p-lembrete" style="margin-left:auto">${ic('cadeado')}Acesso restrito</span><span class="seta">Mostrar / ocultar</span></summary>
+  return `<dialog class="modal restrito" id="dlg-dados" aria-labelledby="dlg-dados-t">
+   <div class="modal-h"><div class="ic">${ic('cadeado')}</div><div><h2 id="dlg-dados-t">Testes e dados do atendimento</h2><p>Só ${RESP_LUCAS}, que atende Lucas, vê este painel. Não vai para o laudo nem para a escola.</p></div><span class="pill p-lembrete">${ic('cadeado')}Acesso restrito</span><button class="btn neutro fechar" id="fechar-dados" aria-label="Fechar">${ic('cancelar')}</button></div>
    <div class="grid">
     <div class="c7 stack">
      <div><h3>Sessões</h3><table class="tabela"><thead><tr><th>Data</th><th>Procedimento</th><th>Presença</th><th>Anotações</th></tr></thead><tbody>
@@ -217,7 +223,7 @@ function dadosAtendimento(){
      </tbody></table></div>
      <p class="small muted" style="margin:0">Protocolos de resposta originais ficam no arquivo físico do serviço, sala 2.</p>
     </div>
-   </div></details>`;
+   </div></dialog>`;
 }
 V['laudo-redacao']=()=>{
   const i=S.sec, txt=i===4?S.conclusao:SECOES[i][1], prontas=S.secsOk.filter(Boolean).length;
@@ -231,7 +237,7 @@ V['laudo-redacao']=()=>{
     <div class="campo"><label for="txt-sec" class="lb">Texto da seção</label><textarea id="txt-sec" class="inp" style="min-height:220px">${txt}</textarea><span class="aj">Use linguagem que a escola e a família entendam. Evite termos técnicos sem explicação.</span></div>
     <div class="row" style="margin-top:14px;justify-content:flex-end">${S.secsOk[i]?`<span class="pill p-ok">${ic('confirmada')}Seção pronta</span><button class="btn neutro" data-desmarcar="${i}">Reabrir</button>`:`<button class="btn sec" data-pronta="${i}">${ic('confirmar')}Marcar seção como pronta</button>`}</div>
    </section>
-   <aside class="c3 stack"><section class="card"><div class="card-h"><div><h2>Antes de enviar</h2></div></div>
+   <aside class="c3 stack">${botaoDados()}<section class="card"><div class="card-h"><div><h2>Antes de enviar</h2></div></div>
     <div class="opcs small">
      <label class="opc"><input type="checkbox" id="ck1" checked><span>Responde à pergunta da avaliação</span></label>
      <label class="opc"><input type="checkbox" id="ck2" checked><span>Sem informação além da finalidade</span></label>
