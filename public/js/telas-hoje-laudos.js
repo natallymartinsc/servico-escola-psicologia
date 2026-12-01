@@ -7,11 +7,12 @@ V['hoje']=()=>{
   if(r==='preceptora'){
     tiles=`
      <div class="tile alerta"><div class="t cor-agir">${ic('assinar')}Laudos para revisar</div><div class="n">2</div><div class="d">1 com prazo em 5 dias</div></div>
+     <div class="tile"><div class="t cor-lembrete">${ic('prontuario')}Registros para validar</div><div class="n">${aguardandoValidacao().length}</div><div class="d">sessões enviadas pelos estagiários</div></div>
      <div class="tile"><div class="t cor-agir">${ic('encaminhar')}Encaminhamentos para validar</div><div class="n">1</div><div class="d">Criado hoje por Júlia Moraes</div></div>
-     <div class="tile"><div class="t cor-prim">${ic('supervisao')}Supervisões hoje</div><div class="n">2</div><div class="d">10:00 grupo infantil · 16:00 individual</div></div>
      <div class="tile"><div class="t cor-lembrete">${ic('fila')}Casos sem estagiário</div><div class="n">2</div><div class="d">Mais antigo há 9 dias</div></div>`;
     lateral=`<div class="card"><div class="card-h"><div class="ic">${ic('alerta')}</div><div><h2>Pedem sua decisão</h2><p>Ordenado por prazo.</p></div></div>
       <div class="stack">
+      ${aguardandoValidacao().map(({p,r})=>`<div class="nota" style="border-color:var(--st-lembrete)"><b>Registro para validar · ${p.nome}</b><div class="q">${r.t==='acolhimento'?'Acolhimento':'Sessão '+r.n} de ${r.data} · ${p.estag}${r.risco?' · risco sinalizado':''}</div><div class="row" style="margin-top:8px"><button class="btn sec" data-abrir-pac="${p.id}">Abrir prontuário</button></div></div>`).join('')}
       <div class="nota"><b>Laudo AV-2026-029 · Fernanda T. Alves</b><div class="q">Entrega em 5 dias · Beatriz Kunz</div><div class="row" style="margin-top:8px"><button class="btn sec" data-go="laudos">Ver laudos</button></div></div>
       <div class="nota"><b>Encaminhamento sem retorno há 34 dias</b><div class="q">Marcos A. Pereira · Psiquiatria (ambulatório)</div><div class="row" style="margin-top:8px"><button class="btn sec" data-go="enc">Ver encaminhamentos</button></div></div>
       <div class="nota" style="border-color:var(--linha-forte)"><b>Camila R. Duarte aguarda estagiário</b><div class="q">Consulta familiar · triagem em 26/09</div><div class="row" style="margin-top:8px"><button class="btn sec" data-flowstep="est:1">Alocar caso</button></div></div>
@@ -28,13 +29,10 @@ V['hoje']=()=>{
       <button class="btn sec full" style="margin-top:12px" data-go="enc">Abrir encaminhamentos</button></div>`;
   } else {
     const e=ESTAG[0];
-    tiles=`
-     <div class="tile"><div class="t cor-prim">${ic('calendario')}Meus atendimentos hoje</div><div class="n">4</div><div class="d">3 confirmados · 1 sem resposta</div></div>
-     <div class="tile"><div class="t cor-lembrete">${ic('laudo')}Laudo em redação</div><div class="n">1</div><div class="d">Lucas M. Rocha · entrega em 23 dias</div></div>
-     <div class="tile"><div class="t cor-psi">${ic('estagio')}Horas de prática</div><div class="n tab">${e.horas}<span style="font-size:1.2rem;color:var(--tinta-3)">/${META}</span></div><div class="prog" style="margin-top:8px"><span style="width:${e.horas/META*100}%"></span></div></div>`;
     lateral=`<div class="card"><div class="card-h"><div class="ic">${ic('supervisao')}</div><div><h2>Próxima supervisão</h2><p>Grupo infantil · Dra. Helena Prates</p></div></div>
       <div class="hora" style="font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1">10:00</div><p class="muted">Hoje · Sala de reuniões 2</p>
-      <hr class="sep"><button class="btn sec full" data-go="est-semana">Ver minha semana</button></div>`;
+      <hr class="sep"><div class="small" style="font-weight:700;display:flex;justify-content:space-between">Horas de prática<span class="tab">${e.horas}/${META}</span></div><div class="prog" style="margin:6px 0 14px"><span style="width:${e.horas/META*100}%"></span></div>
+      <button class="btn sec full" data-go="est-semana">Ver minha semana</button></div>`;
   }
   const ag=[
    ['08:00','Ana B. Costa','Consulta adulta','Beatriz Kunz','Sala 1','confirmada'],
@@ -45,10 +43,10 @@ V['hoje']=()=>{
    ['15:00','Joana L. Vieira','Consulta adulta','Júlia Moraes','Sala 2','cancelada']
   ];
   const confirmadas=18,lemb=5,rem=2,canc=1;
-  return cab('Segunda, 5 de outubro de 2026',r==='estagiaria'?'Meu dia':'Psicologia hoje',
-     r==='preceptora'?'O que pede sua decisão e como está a agenda do serviço.':r==='recepcao'?'Confirmações da agenda de Psicologia e o que a recepção precisa fazer.':'Seus atendimentos, pendências e horas de prática.')+
-   `<div class="tiles">${tiles}</div>
-   <div class="grid">
+  return cab('Segunda, 5 de outubro de 2026',r==='estagiaria'?'Meu painel':'Psicologia hoje',
+     r==='preceptora'?'O que pede sua decisão e como está a agenda do serviço.':r==='recepcao'?'Confirmações da agenda de Psicologia e o que a recepção precisa fazer.':'Seus pacientes, o que pede atenção e a agenda de hoje.')+
+   (r==='recepcao'?'':faixaAtencao())+(r==='estagiaria'?painelPacientes():`<div class="tiles">${tiles}</div>`)+
+   `<div class="grid">
     <section class="card c8"><div class="titulo-placa">Agenda de hoje<div class="acoes"><button class="ibtn" aria-label="Buscar">${ic('buscar')}</button><button class="ibtn" aria-label="Filtrar">${ic('filtrar')}</button></div></div>
      <div class="barra-dia" aria-hidden="true"><span style="flex:${confirmadas};background:var(--st-ok)"></span><span style="flex:${lemb};background:var(--st-lembrete)"></span><span style="flex:${rem};background:var(--st-agir)"></span><span style="flex:${canc};background:var(--st-cancel)"></span></div>
      <div class="row small" style="margin-bottom:6px">${pill('confirmada')}<span class="tab">18</span> ${pill('lembrete')}<span class="tab">5</span> ${pill('remarcacao')}<span class="tab">2</span> ${pill('cancelada')}<span class="tab">1</span></div>

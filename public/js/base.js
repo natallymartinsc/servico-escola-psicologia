@@ -110,6 +110,9 @@ const PEDRO_POR_VIEW={'enc-novo':'rascunho','enc-validar':'validar','enc-detalhe
 
 const VIEWS={
  'hoje':{aba:'hoje',roles:['recepcao','estagiaria','preceptora']},
+ 'pront':{aba:'pront',roles:['recepcao','estagiaria','preceptora']},
+ 'prontuario':{aba:'pront',roles:['recepcao','estagiaria','preceptora']},
+ 'alertas':{aba:null,roles:['estagiaria','preceptora']},
  'laudos':{aba:'laudos',roles:['recepcao','estagiaria','preceptora']},
  'laudo-plano':{aba:'laudos',roles:['estagiaria','preceptora']},
  'laudo-sessoes':{aba:'laudos',roles:['estagiaria','preceptora']},
@@ -126,8 +129,8 @@ const VIEWS={
  'est-supervisao':{aba:'est',roles:['preceptora']},
  'est-semana':{aba:'est',roles:['estagiaria','preceptora']}
 };
-const ABAS=[['hoje','Hoje','hoje','Hoje'],['laudos','Laudos e testagens','laudo','Laudos'],['enc','Encaminhamentos','encaminhar','Encaminhar'],['est','Estágios e supervisão','estagio','Estágios']];
-const HOME_ABA={hoje:'hoje',laudos:'laudos',enc:'enc',est:'est'};
+const ABAS=[['hoje','Hoje','hoje','Hoje'],['pront','Prontuários','prontuario','Prontuários'],['laudos','Laudos e testagens','laudo','Laudos'],['enc','Encaminhamentos','encaminhar','Encaminhar'],['est','Estágios e supervisão','estagio','Estágios']];
+const HOME_ABA={hoje:'hoje',pront:'pront',laudos:'laudos',enc:'enc',est:'est'};
 
 function go(view,role){
   if(role) S.role=role;
@@ -169,7 +172,7 @@ function topoHTML(){
   return `<header class="topo"><div class="topo-in">
     <div class="marca"><div class="logo">${ic('psi')}</div><div><b>Serviço-escola de Psicologia</b><small>Clínica da Família · Centro de Saúde UFCSPA</small></div></div>
     <div class="topo-acoes">
-      <div class="usuario"><div class="av" aria-hidden="true">${pf.ini}</div><div><b>${pf.nome}</b><small>${pf.papel}</small></div><button class="btn neutro" id="b-sair">${ic('voltar')}Sair</button></div>
+      ${sinoHTML()}<div class="usuario"><div class="av" aria-hidden="true">${pf.ini}</div><div><b>${pf.nome}</b><small>${pf.papel}</small></div><button class="btn neutro" id="b-sair">${ic('voltar')}Sair</button></div>
       <button class="ibtn" id="b-texto" aria-pressed="${maior}" aria-label="Texto maior" title="Texto maior">${ic('texto')}</button>
       <button class="ibtn" id="b-contraste" aria-pressed="${contr}" aria-label="Alto contraste" title="Alto contraste">${ic('contraste')}</button>
     </div></div>${abas}</header>`;

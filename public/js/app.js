@@ -34,7 +34,7 @@ function entrar(user,senha){
   S.login.user=user.trim();
   if(!u||!senha){S.login.erro='Preencha usuário e senha.';render();document.getElementById(u?'l-senha':'l-user').focus();return}
   if(!k||senha!==SENHA_DEMO){S.login.erro='Usuário ou senha incorretos.';render();document.getElementById('l-senha').focus();return}
-  S.logado=true; S.role=k; S.view=k==='paciente'?'paciente':'hoje'; S.flow=null; S.login={user:'',erro:'',ver:false};
+  S.logado=true; S.role=k; S.view=k==='paciente'?'paciente':'hoje'; S.flow=null; S.login={user:'',erro:'',ver:false}; alertaAoEntrar();
   try{sessionStorage.setItem('sep-perfil',k)}catch(e){}
   render(); window.scrollTo({top:0,behavior:'instant'});
   toast('Bem-vinda, '+PERFIS[k].nome.replace('Dra. ','').split(' ')[0]+'.','info','confirmada');
@@ -43,7 +43,7 @@ function sair(){S.logado=false; S.flow=null; S.login={user:PERFIS[S.role].login,
 function render(){
   if(!S.logado){document.getElementById('app').innerHTML=loginHTML(); bind(); return}
   const v=VIEWS[S.view], ok=v.roles.includes(S.role);
-  document.getElementById('app').innerHTML=topoHTML()+`<main id="main">${ok?V[S.view]():bloqueio()}</main>
+  document.getElementById('app').innerHTML=topoHTML()+`<main id="main">${ok?faixaCritica()+V[S.view]():bloqueio()}</main>${modalAlertaHTML()}
    <footer class="rodape">${ic('cadeado')}<span>Protótipo · dados fictícios · uso exclusivo da equipe do Serviço-escola. Contatos sempre mascarados.</span></footer>`;
   bind();
 }
@@ -53,6 +53,7 @@ function bind(){
   $$('[data-flowstep]').forEach(b=>b.onclick=()=>{const [f,i]=b.dataset.flowstep.split(':');irPasso(f,+i)});
   $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
   $$('[data-aba]').forEach(b=>b.onclick=()=>{S.flow=null; go(HOME_ABA[b.dataset.aba]); });
+  bindPront();
   on('#b-sair',sair); on('#b-sair2',sair);
   const fl=$('#f-login'); if(fl) fl.onsubmit=e=>{e.preventDefault(); entrar($('#l-user').value,$('#l-senha').value)};
   on('#l-ver',()=>{S.login.user=$('#l-user').value; const v=$('#l-senha').value; S.login.ver=!S.login.ver; render(); $('#l-senha').value=v; $('#l-ver').focus()});
@@ -103,6 +104,6 @@ function salvarTxt(){const t=document.querySelector('#txt-sec'); if(t&&S.sec===4
 /* ============ Início ============ */
 try{const c=localStorage.getItem('sep-contraste'),t=localStorage.getItem('sep-texto'); if(c) document.documentElement.dataset.contraste=c; if(t) document.documentElement.dataset.texto=t}catch(e){}
 (function(){
-  try{const k=sessionStorage.getItem('sep-perfil'); if(k&&PERFIS[k]){S.logado=true;S.role=k;S.view=k==='paciente'?'paciente':'hoje'}}catch(e){}
+  try{const k=sessionStorage.getItem('sep-perfil'); if(k&&PERFIS[k]){S.logado=true;S.role=k;S.view=k==='paciente'?'paciente':'hoje';alertaAoEntrar()}}catch(e){}
   render();
 })();
