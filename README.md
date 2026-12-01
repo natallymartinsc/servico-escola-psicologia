@@ -1,20 +1,29 @@
 # Serviço-escola de Psicologia · UFCSPA
 
-Protótipo navegável do sistema do Serviço-escola de Psicologia, feito para a disciplina de Interação Humano-Computador (UFCSPA, 2026). Os dados são fictícios e os pacientes aparecem só pelas iniciais.
+Protótipo navegável do sistema do Serviço-escola de Psicologia da Clínica da Família (Centro de Saúde UFCSPA), feito para a disciplina de Interação Humano-Computador (2026). A interface reproduz as 19 telas do Figma do grupo. Os dados são fictícios.
 
-## O que dá para fazer
+**Site:** https://natallymartinsc.github.io/servico-escola-psicologia/
 
-- **Perfil de estagiário:** painel com alertas por nível, resumo da semana e lista de pacientes; registrar sessão, salvar rascunho e enviar para supervisão; sinalizar risco (gera alerta crítico).
-- **Perfil de supervisora:** painel com todos os estagiários, Central de Alertas com filtros, janela de alerta crítico com confirmação de leitura, e validação ou devolução de registros.
-- **Prontuário:** linha do tempo com atendimentos e testagens, abas de plano terapêutico, testagens, anexos e encerramento/transferência.
+## Perfis
 
-Troque o perfil no seletor do canto superior direito.
+Troque o perfil no seletor do canto superior direito. Cada perfil vê só o que precisa; telas de outro perfil mostram a tela restrita.
 
-## Decisões de interface
+| Perfil | Pessoa | Começa em |
+| --- | --- | --- |
+| Preceptora | Dra. Helena Prates | Psicologia hoje |
+| Recepção | Sônia Duarte | Psicologia hoje |
+| Estagiária | Júlia Moraes | Meu dia |
+| Paciente (responsável) | Carla M. Rocha | Tela da família |
 
-- Só desktop, adaptando de 1280 px até monitores Full HD (abaixo de 1366 px o menu mostra só os ícones).
-- Cores com contraste WCAG AA: vermelho dos botões em `#B83232` e textos de atenção em `#9A6700`.
-- Navegação por teclado, foco visível, rótulos para leitor de tela e alertas que não dependem só da cor.
+## Fluxos
+
+1. **Laudos e testagens:** planejar avaliação → sessões de testagem → redigir laudo → revisar e assinar → agendar devolutiva → tela da família.
+2. **Encaminhamentos:** novo → validar → envio e retorno (protocolo GERCON).
+3. **Estágios e supervisão:** painel de estagiários → alocar caso → supervisão; e a minha semana da estagiária.
+
+## Acessibilidade
+
+Botão **Aa** aumenta o texto e o botão de contraste ativa alto contraste. Navegação por teclado, foco visível, rótulos para leitor de tela e status que não dependem só da cor.
 
 ## Rodar localmente
 
@@ -25,6 +34,6 @@ npm run dev
 
 ## Deploy
 
-Cada push na `main` roda o workflow `.github/workflows/deploy.yml`, que faz o build e publica no GitHub Pages.
+Cada push na `main` roda `.github/workflows/deploy.yml`, que faz o build e publica no GitHub Pages.
 
-Autoras e autor: Felipe Viegas, Bianca Siega e Natally Martins.
+Felipe Viegas, Bianca Siega e Natally Martins.
